@@ -1,0 +1,22 @@
+name: CI
+
+# Runs on every push and pull request: format check, lint and all tests.
+on:
+  push:
+  pull_request:
+
+jobs:
+  app:
+    name: Flutter analyze + test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.38.7
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart format --line-length 120 --output=none --set-exit-if-changed lib test
+      - run: flutter analyze
+      - run: flutter test

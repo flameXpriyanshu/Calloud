@@ -1,0 +1,21 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The INTERNET permission is required for development. Specifically,
+         the Flutter tool needs it to communicate with the running application
+         to allow setting breakpoints, to provide hot reload, etc.
+    -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <application>
+        <!-- DEBUG ONLY: fake phone line for on-device testing (not in the release APK). -->
+        <service
+            android:name=".qa.QaConnectionService"
+            android:exported="true"
+            android:permission="android.permission.BIND_TELECOM_CONNECTION_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.ConnectionService" />
+            </intent-filter>
+        </service>
+        <!-- DEBUG ONLY: receives test commands from adb. -->
+        <receiver android:name=".qa.QaCommandReceiver" android:exported="true" />
+    </application>
+</manifest>

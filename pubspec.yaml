@@ -1,0 +1,50 @@
+name: calloud
+description: "Calloud - an Android phone dialer with call announcement, WhatsApp call pickup, blocking and a missed-call summary."
+publish_to: 'none'
+
+version: 1.2.0+5
+
+environment:
+  sdk: ^3.10.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management (Bloc / Cubit pattern).
+  flutter_bloc: ^9.1.2
+  # Value equality for states and models so the UI rebuilds only on real changes.
+  equatable: ^3.0.0
+  # Speaks the caller's name using the phone's default Text-to-Speech engine.
+  flutter_tts: ^4.2.5
+  # Stores small user settings such as "announce callers" on the device.
+  shared_preferences: ^2.5.5
+  # Formats dates and times shown in call history.
+  intl: ^0.20.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  bloc_test: ^10.0.0
+  mocktail: ^1.0.4
+
+flutter:
+  uses-material-design: true
+
+  # The Poppins font's licence, shown on the Open-source licenses page (the font's licence requires it).
+  assets:
+    - assets/fonts/OFL.txt
+
+  # The single font family used across the whole app (see lib/core/theme/app_fonts.dart).
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
